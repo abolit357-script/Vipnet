@@ -1,0 +1,122 @@
+.footer {
+  position: relative;
+  background: var(--bg-band-dark);
+  color: var(--ink-on-dark);
+  border-top: 1px solid var(--rule-on-dark);
+}
+
+.inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: clamp(56px, 7vw, 88px) clamp(20px, 4vw, 40px) 32px clamp(36px, 5vw, 72px);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  gap: clamp(32px, 5vw, 64px);
+  padding-bottom: 48px;
+  border-bottom: 1px solid var(--rule-on-dark);
+}
+
+.logo {
+  height: 36px;
+  width: auto;
+  display: block;
+  margin-bottom: 20px;
+}
+
+.heading {
+  font-family: var(--font-titre);
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 16px;
+}
+
+.text {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--ink-on-dark-muted);
+  max-width: 42ch;
+}
+
+.linkColumns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 20px;
+}
+
+.footerLink {
+  font-size: 14px;
+  color: var(--ink-on-dark-muted);
+  padding: 3px 0;
+  transition: color 160ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .footerLink:hover {
+    color: var(--orange);
+  }
+}
+
+.contactList {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-size: 15px;
+  color: var(--ink-on-dark-muted);
+}
+
+.contactRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.contactIcon {
+  color: var(--orange);
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+
+.bottom {
+  padding-top: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: rgba(226, 234, 248, 0.65);
+}
+
+.socials {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.socialBtn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--rule-on-dark);
+  display: grid;
+  place-items: center;
+  color: var(--ink-on-dark-muted);
+  transition: border-color 160ms var(--ease-out), color 160ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .socialBtn:hover {
+    border-color: var(--orange);
+    color: var(--orange);
+  }
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

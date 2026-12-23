@@ -1,0 +1,28 @@
+.breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--ink-muted);
+  margin-bottom: 18px;
+}
+
+.homeLink {
+  transition: color 160ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .homeLink:hover {
+    color: var(--orange);
+  }
+}
+
+.sep {
+  color: var(--orange);
+  font-weight: 700;
+}
+
+.current {
+  color: var(--ink);
+  font-weight: 600;
+}

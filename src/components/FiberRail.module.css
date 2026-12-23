@@ -1,0 +1,45 @@
+.rail {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: var(--fiber-left);
+  width: 2px;
+  z-index: var(--z-fiber);
+  pointer-events: none;
+}
+
+.track {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 110, 28, 0.14);
+}
+
+.fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, var(--bleu-vif) 0%, var(--orange) 18%, var(--orange-fibre) 100%);
+  transform-origin: top center;
+  transform: scaleY(0);
+}
+
+.pulseHead {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--orange);
+  box-shadow: 0 0 0 4px rgba(255, 110, 28, 0.22), 0 0 14px rgba(255, 110, 28, 0.72);
+  transform: translate(-50%, 0);
+  opacity: 0;
+}
+
+@media (max-width: 640px) {
+  .rail {
+    left: 10px;
+  }
+}

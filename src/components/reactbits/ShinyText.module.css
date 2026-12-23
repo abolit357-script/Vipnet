@@ -1,0 +1,31 @@
+.shiny {
+  display: inline-block;
+  background: linear-gradient(
+    110deg,
+    var(--shiny-base, rgba(255, 255, 255, 0.72)) 32%,
+    var(--shiny-peak, #ffffff) 48%,
+    var(--shiny-base, rgba(255, 255, 255, 0.72)) 64%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 4.2s linear infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 140% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shiny {
+    animation: none;
+    color: var(--ink);
+    background: none;
+  }
+}
