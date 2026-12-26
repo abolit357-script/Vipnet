@@ -1,20 +1,18 @@
+import { useLanguage } from '../i18n/LanguageContext'
 import styles from './HeroSceneSlot.module.css'
 
 // Emplacement réservé pour intégrer plus tard la séquence d'images frame par frame (Blender -> WebP).
 // Pour la brancher : remplacer le SVG ci-dessous par un composant <FrameSequenceCanvas />.
 export function HeroSceneSlot({ activeIndex = 0 }) {
-  const captions = [
-    'Réseau radio & fibre VIPNET',
-    'Boucle Locale Radio · VSAT · Fibre',
-    'Supervision NOC 7J/7 · 24H/24',
-  ]
+  const { ui } = useLanguage()
+  const captions = ui.heroCaptions
 
   return (
     <div
       id="hero-animation-slot"
       className={styles.slot}
       data-slot="future-frame-sequence"
-      aria-label="Schéma réseau VIPNET"
+      aria-label="VIPNET"
     >
       <svg viewBox="0 0 620 420" className={styles.svgScene} aria-hidden="true">
         <defs>
@@ -37,10 +35,10 @@ export function HeroSceneSlot({ activeIndex = 0 }) {
         {/* Halo central */}
         <circle cx="310" cy="210" r="145" fill="url(#vipGlow)" />
 
-        {/* Ondes radio concentriques */}
-        <circle cx="310" cy="210" r="110" stroke="#FF6E1C" strokeWidth="1.8" fill="none" className={styles.ring} />
-        <circle cx="310" cy="210" r="110" stroke="#FF8F45" strokeWidth="1.5" fill="none" className={`${styles.ring} ${styles.ring2}`} />
-        <circle cx="310" cy="210" r="110" stroke="#2171F4" strokeWidth="1.5" fill="none" className={`${styles.ring} ${styles.ring3}`} />
+        {/* Ondes radio statiques (pas d'animation sur l'illustration) */}
+        <circle cx="310" cy="210" r="96" stroke="#FF6E1C" strokeWidth="1.6" fill="none" className={styles.ring} />
+        <circle cx="310" cy="210" r="134" stroke="#FF8F45" strokeWidth="1.3" fill="none" className={styles.ring2} />
+        <circle cx="310" cy="210" r="172" stroke="#2171F4" strokeWidth="1.2" fill="none" className={styles.ring3} />
 
         {/* Liens fibre vers les nœuds */}
         <g strokeWidth="2" fill="none">

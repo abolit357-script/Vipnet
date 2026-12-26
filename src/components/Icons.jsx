@@ -53,11 +53,11 @@ export function MapPinIcon({ size = 15 }) {
 export function SunIcon({ size = 14 }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="1.9" />
+      <circle cx="12" cy="12" r="4.2" fill="currentColor" />
       <path
-        d="M12 2.5v2.5M12 19v2.5M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2.5 12H5M19 12h2.5M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"
+        d="M12 2.4v2.4M12 19.2v2.4M4.8 4.8l1.7 1.7M17.5 17.5l1.7 1.7M2.4 12h2.4M19.2 12h2.4M4.8 19.2l1.7-1.7M17.5 6.5l1.7-1.7"
         stroke="currentColor"
-        strokeWidth="1.9"
+        strokeWidth="2.1"
         strokeLinecap="round"
       />
     </svg>
@@ -68,11 +68,8 @@ export function MoonIcon({ size = 14 }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path
-        d="M20.5 14.2A8.5 8.5 0 019.8 3.5a7 7 0 1010.7 10.7z"
-        stroke="currentColor"
-        strokeWidth="1.9"
-        strokeLinecap="round"
-        strokeLinejoin="round"
+        d="M20.2 14.8A8.6 8.6 0 019.2 3.8a7.4 7.4 0 1011 11z"
+        fill="currentColor"
       />
     </svg>
   )

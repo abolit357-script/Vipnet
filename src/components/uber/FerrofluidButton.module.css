@@ -52,6 +52,10 @@
     0 16px 32px rgba(6, 12, 24, 0.28);
 }
 
+.wrap {
+  filter: drop-shadow(0 0 1px rgba(155, 205, 255, 0.42)) drop-shadow(0 14px 28px rgba(0, 0, 0, 0.42));
+}
+
 .label {
   pointer-events: none;
 }

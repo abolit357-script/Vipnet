@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { HOME_DATA } from '../data/siteData'
+import { useLanguage } from '../i18n/LanguageContext'
 import { ActionButton } from '../components/Buttons'
 import { HeroSceneSlot } from '../components/HeroSceneSlot'
 import { TechIllustration } from '../components/TechIllustrations'
@@ -8,59 +8,61 @@ import { ContactForm } from '../components/ContactForm'
 import { ArrowRight } from '../components/Icons'
 import { FerrofluidButton } from '../components/uber/FerrofluidButton'
 import { AnimatedContent } from '../components/reactbits/AnimatedContent'
-import { SplitText } from '../components/reactbits/SplitText'
+import { FoldText } from '../components/reactbits/FoldText'
 import { SpotlightCard } from '../components/reactbits/SpotlightCard'
 import { CountUp } from '../components/reactbits/CountUp'
 import { ShinyText } from '../components/reactbits/ShinyText'
 import shared from './PageShared.module.css'
 import styles from './HomePage.module.css'
 
-export function HomePage({ theme = 'light' }) {
+export function HomePage() {
+  const { homeData, ui, lang } = useLanguage()
   const [msgIndex, setMsgIndex] = useState(0)
-  const current = HOME_DATA.messages[msgIndex]
-  const isDark = theme === 'dark'
+  const current = homeData.messages[msgIndex] || homeData.messages[0]
   const primaryBtn = current.buttons[0]
   const secondaryBtn = current.buttons[1]
 
   return (
     <div>
-      {/* Scène d'ouverture architecturale — Spotlight Nav + Ferrofluid CTA + HeroSceneSlot */}
-      <section className={styles.hero}>
+      {/* Scène d'ouverture légère (CSS pur, sans canvas de fond lourd) + Fold Text interactif */}
+      <section className={styles.hero} data-dark-surface="true">
         <div className={styles.heroInner}>
           <div className={styles.messagePanel}>
             <div className={styles.metaPill}>
               <span className={styles.liveDot} aria-hidden="true" />
-              <ShinyText>VIPNET · Abidjan</ShinyText>
+              <ShinyText>{ui.heroBadge}</ShinyText>
             </div>
 
-            <SplitText
-              key={current.id}
+            <FoldText
+              key={`${lang}-${current.id}`}
               text={current.title}
+              lines={current.lines}
               as="h1"
               className={styles.heroTitle}
               onScroll={false}
-              stagger={0.04}
+              stagger={110}
+              duration={800}
             />
 
-            <AnimatedContent key={`${current.id}-body`} distance={22} delay={0.12} duration={0.65}>
+            <AnimatedContent key={`${lang}-${current.id}-body`} distance={22} delay={0.14} duration={0.68}>
               <p className={styles.heroBody}>{current.body}</p>
             </AnimatedContent>
 
             <div className={styles.heroActions}>
               {primaryBtn && (
-                <FerrofluidButton to={primaryBtn.to} isDark={isDark}>
+                <FerrofluidButton to={primaryBtn.to} isDark>
                   {primaryBtn.label}
                 </FerrofluidButton>
               )}
               {secondaryBtn && (
-                <ActionButton to={secondaryBtn.to} variant="ghost">
+                <ActionButton to={secondaryBtn.to} variant="ghostOnDark">
                   {secondaryBtn.label}
                 </ActionButton>
               )}
             </div>
 
-            <div className={styles.stepTabs} role="tablist" aria-label="Messages d'accueil">
-              {HOME_DATA.messages.map((m, i) => (
+            <div className={styles.stepTabs} role="tablist" aria-label={ui.messagesTabAria}>
+              {homeData.messages.map((m, i) => (
                 <button
                   key={m.id}
                   type="button"
@@ -76,9 +78,9 @@ export function HomePage({ theme = 'light' }) {
             </div>
           </div>
 
-          <AnimatedContent distance={34} delay={0.18} duration={0.85} scale={0.96}>
+          <div>
             <HeroSceneSlot activeIndex={msgIndex} />
-          </AnimatedContent>
+          </div>
         </div>
       </section>
 
@@ -87,16 +89,17 @@ export function HomePage({ theme = 'light' }) {
         <div className={shared.container}>
           <div className={styles.splitGrid}>
             <div>
-              <SplitText
-                text={HOME_DATA.history.title}
+              <FoldText
+                key={`${lang}-history`}
+                text={homeData.history.title}
                 as="h2"
                 className={`${shared.sectionTitle} ${shared.nodeHeading}`}
               />
               <AnimatedContent distance={32} delay={0.08}>
-                <p className={shared.prose}>{HOME_DATA.history.body}</p>
+                <p className={shared.prose}>{homeData.history.body}</p>
                 <div style={{ marginTop: 28 }}>
-                  <ActionButton to={HOME_DATA.history.cta.to} variant="ink" arrow>
-                    {HOME_DATA.history.cta.label}
+                  <ActionButton to={homeData.history.cta.to} variant="ink" arrow>
+                    {homeData.history.cta.label}
                   </ActionButton>
                 </div>
               </AnimatedContent>
@@ -114,24 +117,25 @@ export function HomePage({ theme = 'light' }) {
       {/* Nos produits et services — Bento SpotlightCards */}
       <section className={shared.band}>
         <div className={shared.container}>
-          <SplitText
-            text={HOME_DATA.products.title}
+          <FoldText
+            key={`${lang}-products`}
+            text={homeData.products.title}
             as="h2"
             className={`${shared.sectionTitle} ${shared.nodeHeading}`}
           />
           <AnimatedContent distance={26} delay={0.06}>
-            <p className={shared.prose}>{HOME_DATA.products.intro}</p>
+            <p className={shared.prose}>{homeData.products.intro}</p>
           </AnimatedContent>
 
           <div className={styles.bentoGrid}>
-            {HOME_DATA.products.items.map((item, idx) => (
-              <AnimatedContent key={item.title} distance={42} delay={idx * 0.08} duration={0.78}>
+            {homeData.products.items.map((item, idx) => (
+              <AnimatedContent key={`${lang}-${item.to}`} distance={42} delay={idx * 0.08} duration={0.78}>
                 <SpotlightCard className={styles.bentoCard}>
                   <TechIllustration type={item.illustration} className={styles.bentoSvg} />
                   <h3 className={styles.bentoTitle}>{item.title}</h3>
                   <p className={styles.bentoBody}>{item.body}</p>
                   <Link to={item.to} className={styles.cardLink}>
-                    <span>Voir +</span>
+                    <span>{ui.seeMore}</span>
                     <ArrowRight size={14} />
                   </Link>
                 </SpotlightCard>
@@ -141,7 +145,7 @@ export function HomePage({ theme = 'light' }) {
 
           <AnimatedContent distance={24} delay={0.14}>
             <div className={styles.moreLinks}>
-              {HOME_DATA.products.extraLinks.map((link) => (
+              {homeData.products.extraLinks.map((link) => (
                 <Link key={link.to} to={link.to} className={styles.textLink}>
                   <span>{link.label}</span>
                   <ArrowRight size={13} />
@@ -156,8 +160,8 @@ export function HomePage({ theme = 'light' }) {
       <section className={`${shared.band} ${shared.bandDark}`}>
         <div className={shared.container}>
           <div className={styles.figuresGrid}>
-            {HOME_DATA.figures.map((fig, idx) => (
-              <AnimatedContent key={fig.label} distance={32} delay={idx * 0.08} className={styles.figureItem}>
+            {homeData.figures.map((fig, idx) => (
+              <AnimatedContent key={`${lang}-${fig.value}`} distance={32} delay={idx * 0.08} className={styles.figureItem}>
                 <CountUp to={fig.value} className={styles.figureNum} />
                 <p className={styles.figureLabel}>{fig.label}</p>
               </AnimatedContent>
@@ -171,16 +175,17 @@ export function HomePage({ theme = 'light' }) {
         <div className={shared.container}>
           <div className={styles.splitGrid}>
             <div>
-              <SplitText
-                text={HOME_DATA.hosting.title}
+              <FoldText
+                key={`${lang}-hosting`}
+                text={homeData.hosting.title}
                 as="h2"
                 className={`${shared.sectionTitle} ${shared.nodeHeading}`}
               />
               <AnimatedContent distance={30} delay={0.08}>
-                <p className={shared.prose}>{HOME_DATA.hosting.body}</p>
+                <p className={shared.prose}>{homeData.hosting.body}</p>
                 <div style={{ marginTop: 28 }}>
-                  <ActionButton to={HOME_DATA.hosting.cta.to} variant="ink" arrow>
-                    {HOME_DATA.hosting.cta.label}
+                  <ActionButton to={homeData.hosting.cta.to} variant="ink" arrow>
+                    {homeData.hosting.cta.label}
                   </ActionButton>
                 </div>
               </AnimatedContent>
@@ -198,18 +203,19 @@ export function HomePage({ theme = 'light' }) {
       {/* Nos Solutions — Bento 2×2 avec SpotlightCards */}
       <section className={shared.band}>
         <div className={shared.container}>
-          <SplitText
-            text={HOME_DATA.solutions.title}
+          <FoldText
+            key={`${lang}-solutions`}
+            text={homeData.solutions.title}
             as="h2"
             className={`${shared.sectionTitle} ${shared.nodeHeading}`}
           />
           <AnimatedContent distance={26} delay={0.06}>
-            <p className={shared.prose}>{HOME_DATA.solutions.intro}</p>
+            <p className={shared.prose}>{homeData.solutions.intro}</p>
           </AnimatedContent>
 
           <div className={styles.solutionsGrid}>
-            {HOME_DATA.solutions.items.map((sol, idx) => (
-              <AnimatedContent key={sol.title} distance={44} delay={idx * 0.08} duration={0.8}>
+            {homeData.solutions.items.map((sol, idx) => (
+              <AnimatedContent key={`${lang}-${sol.to}`} distance={44} delay={idx * 0.08} duration={0.8}>
                 <SpotlightCard className={styles.solutionCard}>
                   <div className={styles.solutionTop}>
                     <h3 className={styles.solutionTitle}>{sol.title}</h3>
@@ -217,7 +223,7 @@ export function HomePage({ theme = 'light' }) {
                   </div>
                   <p className={styles.bentoBody}>{sol.body}</p>
                   <Link to={sol.to} className={styles.cardLink}>
-                    <span>Lire +</span>
+                    <span>{ui.readMore}</span>
                     <ArrowRight size={14} />
                   </Link>
                 </SpotlightCard>
@@ -231,14 +237,15 @@ export function HomePage({ theme = 'light' }) {
       <section className={`${shared.band} ${shared.bandAlt}`}>
         <div className={shared.container}>
           <div className={styles.formWrap}>
-            <SplitText
-              text={HOME_DATA.contactFormTitle}
+            <FoldText
+              key={`${lang}-form`}
+              text={homeData.contactFormTitle}
               as="h2"
               className={`${shared.sectionTitle} ${shared.nodeHeading}`}
             />
             <AnimatedContent distance={34} delay={0.1}>
               <div style={{ marginTop: 28 }}>
-                <ContactForm idPrefix="home-contact" submitLabel="Envoyer le message" />
+                <ContactForm idPrefix="home-contact" />
               </div>
             </AnimatedContent>
           </div>

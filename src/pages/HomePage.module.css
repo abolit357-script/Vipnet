@@ -1,22 +1,24 @@
-/* Scène d'ouverture architecturale — radicalement distincte de l'ancien site */
+/* Scène d'ouverture légère en CSS pur (zéro canvas de fond, fluidité maximale) */
 .hero {
   position: relative;
-  background-color: var(--bg);
+  background-color: #050a18;
   background-image:
-    radial-gradient(ellipse 60% 55% at 88% 72%, rgba(255, 110, 28, 0.12), transparent 70%),
-    radial-gradient(ellipse 55% 48% at 12% 10%, rgba(33, 113, 244, 0.09), transparent 72%),
-    radial-gradient(var(--dot-grid) 1.2px, transparent 1.2px);
-  background-size: 100% 100%, 100% 100%, 24px 24px;
-  color: var(--ink);
-  border-bottom: 1px solid var(--rule);
+    radial-gradient(ellipse 58% 54% at 72% 36%, rgba(40, 92, 255, 0.24), transparent 68%),
+    radial-gradient(ellipse 46% 46% at 16% 78%, rgba(255, 110, 28, 0.14), transparent 72%),
+    radial-gradient(rgba(148, 184, 255, 0.08) 1.2px, transparent 1.2px);
+  background-size: 100% 100%, 100% 100%, 26px 26px;
+  color: #f4f7fc;
+  border-bottom: 1px solid rgba(116, 168, 255, 0.14);
   overflow: hidden;
 }
 
 .heroInner {
+  position: relative;
+  z-index: 2;
   max-width: var(--container-max);
   margin: 0 auto;
   min-height: calc(100dvh - var(--topbar-h) - var(--header-h));
-  padding: clamp(20px, 3vw, 34px) clamp(20px, 4vw, 40px) clamp(32px, 4vw, 52px) clamp(38px, 5vw, 72px);
+  padding: clamp(28px, 4vw, 48px) clamp(20px, 4vw, 40px) clamp(40px, 5vw, 64px) clamp(38px, 5vw, 72px);
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   gap: clamp(32px, 5vw, 68px);
@@ -36,11 +38,16 @@
   gap: 10px;
   padding: 6px 14px;
   border-radius: 999px;
-  background: var(--bg-elevated);
-  border: 1px solid var(--rule-strong);
-  box-shadow: 0 4px 16px rgba(11, 16, 32, 0.04);
+  background: rgba(12, 20, 42, 0.62);
+  border: 1px solid rgba(140, 190, 255, 0.24);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
   font-size: 13px;
   font-weight: 600;
+  color: #eef4ff;
+  --shiny-base: rgba(235, 244, 255, 0.72);
+  --shiny-peak: #85ddff;
 }
 
 .liveDot {
@@ -48,42 +55,44 @@
   height: 8px;
   border-radius: 50%;
   background: var(--orange);
-  box-shadow: 0 0 0 4px rgba(255, 110, 28, 0.2);
+  box-shadow: 0 0 0 4px rgba(255, 110, 28, 0.28), 0 0 12px rgba(255, 110, 28, 0.8);
 }
 
 .heroTitle {
-  font-size: clamp(2rem, 3.9vw, 3.45rem);
+  font-size: clamp(2.1rem, 4.1vw, 3.6rem);
   font-weight: 700;
-  line-height: 1.04;
+  line-height: 1.05;
   letter-spacing: -0.036em;
-  color: var(--ink);
+  color: #ffffff;
+  text-shadow: 0 10px 32px rgba(0, 0, 0, 0.48);
   max-width: 17ch;
 }
 
 .heroBody {
-  font-size: clamp(1.06rem, 1.4vw, 1.24rem);
+  font-size: clamp(1.04rem, 1.35vw, 1.2rem);
   line-height: 1.6;
-  color: var(--ink-muted);
+  color: rgba(226, 236, 252, 0.84);
   max-width: 50ch;
 }
 
 .heroActions {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 16px;
   flex-wrap: wrap;
 }
 
-/* Sélecteur sobre des 3 messages d'accueil */
+/* Sélecteur sobre vitré des 3 messages d'accueil */
 .stepTabs {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   padding: 4px;
   border-radius: 999px;
-  background: var(--bg-elevated);
-  border: 1px solid var(--rule-strong);
-  box-shadow: 0 6px 20px rgba(11, 16, 32, 0.05);
+  background: rgba(12, 20, 42, 0.62);
+  border: 1px solid rgba(140, 190, 255, 0.22);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 .stepBtn {
@@ -92,7 +101,7 @@
   border: none;
   border-radius: 999px;
   background: transparent;
-  color: var(--ink-muted);
+  color: rgba(226, 236, 252, 0.72);
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
@@ -100,8 +109,8 @@
 }
 
 .stepBtn[data-active='true'] {
-  background: var(--ink);
-  color: var(--bg);
+  background: #ffffff;
+  color: #060b19;
 }
 
 /* Histoire 20+ ans */

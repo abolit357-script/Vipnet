@@ -1,21 +1,28 @@
-import { CONTACTS_DATA } from '../data/siteData'
+import { useLanguage } from '../i18n/LanguageContext'
 import { Breadcrumb } from '../components/Breadcrumb'
 import { ContactForm } from '../components/ContactForm'
 import { PlaceholderText } from '../components/PlaceholderText'
 import { MailIcon, MapPinIcon, PhoneIcon } from '../components/Icons'
+import { FoldText } from '../components/reactbits/FoldText'
 import shared from './PageShared.module.css'
 
 export function ContactsPage() {
+  const { contactsData, ui, lang } = useLanguage()
+
   return (
     <div>
       <section className={shared.pageHero}>
         <div className={shared.pageHeroInner}>
           <div>
-            <Breadcrumb current={CONTACTS_DATA.breadcrumb} />
-            <h1 className={shared.pageTitle}>{CONTACTS_DATA.title}</h1>
-            <p className={shared.pageSubtitle}>
-              Un besoin ? Une suggestion ? Un devis ? Nous sommes disponibles 7J/7 et 24H/24
-            </p>
+            <Breadcrumb current={contactsData.breadcrumb} />
+            <FoldText
+              key={`${lang}-contacts`}
+              text={contactsData.title}
+              as="h1"
+              className={shared.pageTitle}
+              onScroll={false}
+            />
+            <p className={shared.pageSubtitle}>{ui.contactsSubtitle}</p>
           </div>
         </div>
       </section>
@@ -26,18 +33,18 @@ export function ContactsPage() {
             <div className={shared.ruledRow}>
               <h2 className={shared.rowTitle} style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                 <MapPinIcon size={17} />
-                Adresse
+                {ui.addressLabel}
               </h2>
-              <p className={shared.rowBody}>{CONTACTS_DATA.address}</p>
+              <p className={shared.rowBody}>{contactsData.address}</p>
             </div>
 
             <div className={shared.ruledRow}>
               <h2 className={shared.rowTitle} style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                 <PhoneIcon size={16} />
-                Téléphone
+                {ui.phoneLabel}
               </h2>
               <div className={shared.proseStack} style={{ gap: 6 }}>
-                {CONTACTS_DATA.phones.map((phone) => (
+                {contactsData.phones.map((phone) => (
                   <a
                     key={phone}
                     href={`tel:${phone.replace(/\s+/g, '')}`}
@@ -52,10 +59,10 @@ export function ContactsPage() {
             <div className={shared.ruledRow}>
               <h2 className={shared.rowTitle} style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                 <MailIcon size={16} />
-                E-mail
+                {ui.emailLabel}
               </h2>
               <div className={shared.proseStack} style={{ gap: 8 }}>
-                {CONTACTS_DATA.emails.map((email) => (
+                {contactsData.emails.map((email) => (
                   <p key={email} className={shared.rowBody}>
                     <PlaceholderText text={email} />
                   </p>
@@ -68,11 +75,14 @@ export function ContactsPage() {
 
       <section className={`${shared.band} ${shared.bandAlt}`}>
         <div className={shared.container}>
-          <h2 className={`${shared.sectionTitle} ${shared.nodeHeading}`}>
-            {CONTACTS_DATA.formTitle}
-          </h2>
+          <FoldText
+            key={`${lang}-contacts-form`}
+            text={contactsData.formTitle}
+            as="h2"
+            className={`${shared.sectionTitle} ${shared.nodeHeading}`}
+          />
           <div style={{ maxWidth: 740, marginTop: 26 }}>
-            <ContactForm idPrefix="page-contact" submitLabel="Envoyer le message" />
+            <ContactForm idPrefix="page-contact" />
           </div>
         </div>
       </section>

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { LanguageProvider } from './i18n/LanguageContext'
 import { Layout } from './components/Layout'
 import { HomePage } from './pages/HomePage'
 import { AboutPage } from './pages/AboutPage'
@@ -34,18 +35,20 @@ export default function App() {
   }
 
   return (
-    <BrowserRouter>
-      <Layout theme={theme} onToggleTheme={toggleTheme}>
-        <Routes>
-          <Route path="/" element={<HomePage theme={theme} />} />
-          <Route path="/a-propos" element={<AboutPage />} />
-          {Object.keys(SERVICE_PAGES).map((path) => (
-            <Route key={path} path={path} element={<ContentPage path={path} />} />
-          ))}
-          <Route path="/contacts" element={<ContactsPage />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
-      </Layout>
-    </BrowserRouter>
+    <LanguageProvider>
+      <BrowserRouter>
+        <Layout theme={theme} onToggleTheme={toggleTheme}>
+          <Routes>
+            <Route path="/" element={<HomePage theme={theme} />} />
+            <Route path="/a-propos" element={<AboutPage />} />
+            {Object.keys(SERVICE_PAGES).map((path) => (
+              <Route key={path} path={path} element={<ContentPage path={path} />} />
+            ))}
+            <Route path="/contacts" element={<ContactsPage />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </Layout>
+      </BrowserRouter>
+    </LanguageProvider>
   )
 }

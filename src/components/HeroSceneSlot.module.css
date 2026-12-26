@@ -2,14 +2,14 @@
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 11;
-  max-height: 460px;
+  max-height: 440px;
   border-radius: 26px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: radial-gradient(circle at 60% 42%, #13284f 0%, #0a1224 58%, #050810 100%);
+  border: 1px solid rgba(132, 186, 255, 0.2);
+  background: radial-gradient(circle at 52% 48%, #10254c 0%, #071022 62%, #040812 100%);
   box-shadow:
-    0 28px 64px rgba(11, 16, 32, 0.22),
-    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    0 24px 56px rgba(0, 0, 0, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
   display: grid;
   place-items: center;
 }
@@ -20,28 +20,17 @@
   display: block;
 }
 
+/* Anneaux statiques (animation retirée à la demande) */
 .ring {
-  transform-origin: 310px 210px;
-  animation: pulseRing 4.2s ease-out infinite;
+  opacity: 0.42;
 }
 
 .ring2 {
-  animation-delay: 1.4s;
+  opacity: 0.26;
 }
 
 .ring3 {
-  animation-delay: 2.8s;
-}
-
-@keyframes pulseRing {
-  0% {
-    transform: scale(0.35);
-    opacity: 0.9;
-  }
-  100% {
-    transform: scale(1.65);
-    opacity: 0;
-  }
+  opacity: 0.18;
 }
 
 .badge {
@@ -50,10 +39,9 @@
   bottom: 16px;
   padding: 6px 12px;
   border-radius: 999px;
-  background: rgba(2, 12, 32, 0.72);
+  background: rgba(4, 10, 24, 0.86);
   border: 1px solid rgba(255, 255, 255, 0.14);
-  backdrop-filter: blur(8px);
   font-size: 12px;
   font-weight: 500;
-  color: rgba(244, 247, 252, 0.86);
+  color: rgba(244, 247, 252, 0.9);
 }

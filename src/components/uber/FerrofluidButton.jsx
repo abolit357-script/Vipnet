@@ -74,10 +74,12 @@ vec3 env(vec3 r) {
   float room = mix(0.015, 1.0, pow(smoothstep(0.32, 1.0, a), 1.5)) * (0.62 + 0.38 * clamp(-r.y / max(a, 1e-3), -1.0, 1.0));
   float sb = smoothstep(0.06, 0.0, sdBox(r.xy - vec2(-0.18, -0.38), vec2(0.32, 0.08), 0.05)) * 1.55;
   float st = smoothstep(0.04, 0.0, sdBox(r.xy - vec2(0.42, 0.08), vec2(0.018, 0.22), 0.01)) * 0.9;
-  // Subtile réflexion chaude VIPNET orange sur la tranche basse
-  float orangeRim = smoothstep(0.09, 0.0, sdBox(r.xy - vec2(0.08, 0.42), vec2(0.28, 0.04), 0.02)) * 0.55;
+  // Subtile réflexion chaude VIPNET orange + éclat bleu électrique sur les tranches
+  float orangeRim = smoothstep(0.09, 0.0, sdBox(r.xy - vec2(0.08, 0.42), vec2(0.28, 0.04), 0.02)) * 0.65;
+  float blueRim = smoothstep(0.11, 0.0, sdBox(r.xy - vec2(-0.18, -0.44), vec2(0.36, 0.05), 0.025)) * 0.75 * uDark;
   vec3 studio = vec3(room + sb + st) * vec3(1.0, 0.99, 0.97);
   studio += vec3(1.0, 0.43, 0.11) * orangeRim;
+  studio += vec3(0.22, 0.56, 1.0) * blueRim;
   return studio;
 }
 
@@ -94,18 +96,18 @@ void main() {
   vec4 outCol = vec4(0.02, 0.03, 0.06, shadowA);
 
   if (sdBox(p - c + vec2(0.0, 14.0), hb + vec2(0.0, 14.0), uRad) < 2.0) {
-    float e = 0.85;
+    float e = 1.1;
     float zh = 48.0;
     float zl = 0.0;
     bool hit = false;
-    for (int i = 1; i <= 18; i++) {
-      float z = 48.0 * (1.0 - float(i) / 18.0);
+    for (int i = 1; i <= 10; i++) {
+      float z = 48.0 * (1.0 - float(i) / 10.0);
       vec2 qq = p + vec2(0.0, z * 0.55);
       if (H(qq) >= z) { zl = z; hit = true; break; }
       zh = z;
     }
     if (hit) {
-      for (int j = 0; j < 4; j++) {
+      for (int j = 0; j < 3; j++) {
         float zm = 0.5 * (zh + zl);
         if (H(p + vec2(0.0, zm * 0.55)) >= zm) zl = zm; else zh = zm;
       }
@@ -211,21 +213,39 @@ export function FerrofluidButton({ children, to, onClick, isDark = false }) {
     const uPulse = gl.getUniformLocation(prog, 'uPulse')
     const uDark = gl.getUniformLocation(prog, 'uDark')
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 2)
+    // DPR plafonné à 1 pour garder le ray-marching ultra léger sur tous les écrans
+    const dpr = 1
     const W = 300
     const H = 126
-    canvas.width = Math.round(W * dpr)
-    canvas.height = Math.round(H * dpr)
+    canvas.width = W
+    canvas.height = H
     gl.viewport(0, 0, canvas.width, canvas.height)
     gl.enable(gl.BLEND)
     gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA)
 
     const trArray = new Float32Array(14 * 3)
-    let rafId
+    let rafId = 0
     let last = performance.now()
     const start = last
+    let activeUntil = performance.now() + 900
+
+    const wake = (ms = 1400) => {
+      activeUntil = Math.max(activeUntil, performance.now() + ms)
+      if (!rafId && !reduced) {
+        last = performance.now()
+        rafId = requestAnimationFrame(draw)
+      }
+    }
+
+    const onWakeHover = () => wake(1800)
+    const onWakeClick = () => wake(2600)
+    const wrapEl = wrapRef.current
+    wrapEl?.addEventListener('pointerenter', onWakeHover)
+    wrapEl?.addEventListener('pointermove', onWakeHover)
+    wrapEl?.addEventListener('pointerdown', onWakeClick)
 
     const draw = (now) => {
+      rafId = 0
       const dt = Math.min(0.05, (now - last) / 1000)
       last = now
       const t = (now - start) / 1000
@@ -238,11 +258,13 @@ export function FerrofluidButton({ children, to, onClick, isDark = false }) {
       s.pulseAge += dt
       s.spike = Math.max(0, s.spike - dt * 3.8)
 
+      let hasWake = false
       for (let i = 0; i < 14; i++) {
         const w = s.trail[i]
         if (w.age >= 0) {
           w.age += dt
           if (w.age > 1.2) w.age = -1
+          else hasWake = true
         }
         trArray[i * 3] = w.x
         trArray[i * 3 + 1] = w.y
@@ -262,14 +284,24 @@ export function FerrofluidButton({ children, to, onClick, isDark = false }) {
       gl.uniform1f(uDark, isDark ? 1 : 0)
 
       gl.drawArrays(gl.TRIANGLES, 0, 3)
-      if (!reduced) {
+
+      const busy =
+        s.targetHover > 0.01 ||
+        s.hover > 0.01 ||
+        hasWake ||
+        s.pulseAge < 1.8 ||
+        now < activeUntil
+      if (!reduced && busy) {
         rafId = requestAnimationFrame(draw)
       }
     }
 
-    rafId = requestAnimationFrame(draw)
+    draw(performance.now())
     return () => {
       cancelAnimationFrame(rafId)
+      wrapEl?.removeEventListener('pointerenter', onWakeHover)
+      wrapEl?.removeEventListener('pointermove', onWakeHover)
+      wrapEl?.removeEventListener('pointerdown', onWakeClick)
       gl.deleteBuffer(buf)
       gl.deleteProgram(prog)
     }

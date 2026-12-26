@@ -41,7 +41,8 @@ export function SpotlightPillNav({ items }) {
     setOpenMenu(null)
   }, [pathname])
 
-  // Mesure des onglets & cible de la pilule active
+  // Mesure des onglets & cible de la pilule active (re-mesure aussi au changement de langue)
+  const labelKey = items.map((i) => i.label).join('|')
   useEffect(() => {
     const measure = () => {
       const bar = barRef.current
@@ -61,7 +62,7 @@ export function SpotlightPillNav({ items }) {
       window.removeEventListener('resize', measure)
       clearTimeout(id)
     }
-  }, [activeIdx, items.length])
+  }, [activeIdx, labelKey])
 
   // Ferme les menus au clic extérieur / Échap
   useEffect(() => {
@@ -103,6 +104,11 @@ export function SpotlightPillNav({ items }) {
     const start = last
 
     const frame = (now) => {
+      if (document.hidden || (wrapRef.current && wrapRef.current.offsetParent === null)) {
+        last = now
+        rafId = requestAnimationFrame(frame)
+        return
+      }
       const dt = Math.min(0.04, (now - last) / 1000)
       last = now
       const t = (now - start) / 1000

@@ -2,118 +2,143 @@
   position: relative;
   display: inline-flex;
   align-items: center;
-  width: 96px;
-  height: 38px;
+  width: 72px;
+  height: 36px;
+  padding: 3px;
   border-radius: 999px;
-  border: 1px solid rgba(11, 16, 32, 0.14);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(226, 232, 240, 0.78));
+  border: 1px solid rgba(11, 16, 32, 0.12);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(235, 240, 248, 0.85) 100%);
   box-shadow:
-    inset 0 1px 3px rgba(255, 255, 255, 0.9),
-    inset 0 -2px 5px rgba(11, 16, 32, 0.08),
+    inset 0 1px 2px rgba(255, 255, 255, 0.95),
+    inset 0 -2px 5px rgba(11, 16, 32, 0.06),
     0 6px 18px rgba(11, 16, 32, 0.08);
   cursor: pointer;
   flex-shrink: 0;
-  padding: 0;
-  overflow: visible;
-  transition: border-color 220ms var(--ease-out), background 240ms var(--ease-out), box-shadow 240ms var(--ease-out);
+  overflow: hidden;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition:
+    background 260ms var(--ease-out),
+    border-color 260ms var(--ease-out),
+    box-shadow 260ms var(--ease-out),
+    transform 140ms var(--ease-out);
+}
+
+.switch:active {
+  transform: scale(0.96);
 }
 
 .switch[data-mode='dark'] {
-  border-color: rgba(255, 255, 255, 0.18);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(10, 16, 30, 0.65));
+  border-color: rgba(148, 178, 255, 0.24);
+  background: linear-gradient(180deg, rgba(16, 24, 48, 0.92) 0%, rgba(7, 11, 24, 0.95) 100%);
   box-shadow:
-    inset 0 1px 2px rgba(255, 255, 255, 0.18),
+    inset 0 1px 2px rgba(255, 255, 255, 0.14),
     inset 0 -2px 6px rgba(0, 0, 0, 0.45),
-    0 8px 20px rgba(0, 0, 0, 0.35);
+    0 8px 22px rgba(0, 0, 0, 0.4);
 }
 
-/* Halo chaud derrière le filament en mode jour */
-.halo {
+/* Lueur d'ambiance douce à l'intérieur du rail (aucun trait) */
+.glow {
   position: absolute;
-  inset: -4px;
-  border-radius: 999px;
-  background: radial-gradient(ellipse 65% 85% at 74% 50%, rgba(255, 110, 28, 0.28), transparent 70%);
-  opacity: 0;
+  inset: 0;
   pointer-events: none;
-  transition: opacity 280ms var(--ease-out);
+  background: radial-gradient(circle at 76% 50%, rgba(255, 146, 56, 0.28), transparent 62%);
+  transition: background 280ms var(--ease-out);
 }
 
-.switch[data-mode='light'] .halo {
-  opacity: 1;
+.switch[data-mode='dark'] .glow {
+  background: radial-gradient(circle at 24% 50%, rgba(72, 130, 255, 0.34), transparent 64%);
 }
 
-/* 25 graduations gravées */
-.ticks {
+/* Icônes discrètes aux extrémités du rail */
+.trackIcon {
   position: absolute;
-  inset: 0 11px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  pointer-events: none;
-}
-
-.tick {
-  width: 1px;
-  height: 7px;
-  background: rgba(11, 16, 32, 0.22);
-  border-radius: 1px;
-  transition: background-color 220ms var(--ease-out), opacity 220ms var(--ease-out);
-}
-
-.tick[data-tall='true'] {
-  height: 12px;
-}
-
-.switch[data-mode='dark'] .tick {
-  background: rgba(255, 255, 255, 0.24);
-}
-
-.switch[data-mode='light'] .tick[data-lit='true'] {
-  background: rgba(255, 110, 28, 0.72);
-}
-
-/* Filament incandescent à travers le verre */
-.filament {
-  position: absolute;
-  left: 10px;
-  right: 24px;
   top: 50%;
-  height: 2px;
-  transform: translateY(-50%) scaleX(0);
-  transform-origin: left center;
-  border-radius: 2px;
-  background: linear-gradient(90deg, #ff9f5a 0%, #ff6e1c 70%, #ffd2a8 100%);
-  box-shadow: 0 0 8px rgba(255, 110, 28, 0.85);
-  pointer-events: none;
-}
-
-/* Sphère loupe vitrée */
-.knob {
-  position: absolute;
-  top: 2px;
-  left: 2px;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  pointer-events: none;
+  transform: translateY(-50%);
   display: grid;
   place-items: center;
-  transform-origin: center;
-  will-change: transform;
-}
-
-.lensCanvas {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  display: block;
-}
-
-.rimArc {
-  position: absolute;
-  inset: -4px;
-  width: 40px;
-  height: 40px;
   pointer-events: none;
-  will-change: transform;
+  transition: opacity 220ms var(--ease-out);
+}
+
+.trackMoon {
+  left: 9px;
+  color: #475569;
+  opacity: 0.62;
+}
+
+.trackSun {
+  right: 9px;
+  color: #e2e8f0;
+  opacity: 0.5;
+}
+
+.switch[data-mode='light'] .trackSun {
+  opacity: 0;
+}
+
+.switch[data-mode='dark'] .trackMoon {
+  opacity: 0;
+}
+
+/* Sphère vitrée contenant le soleil (jour) ou la lune (nuit) */
+.knob {
+  position: relative;
+  z-index: 2;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 32% 26%, #4568a8 0%, #162447 58%, #0b132b 100%);
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.55),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.45),
+    0 3px 10px rgba(7, 11, 24, 0.42);
+  transform: translate3d(0, 0, 0);
+  transition:
+    transform 360ms cubic-bezier(0.32, 0.72, 0, 1),
+    background 280ms var(--ease-out),
+    box-shadow 280ms var(--ease-out);
+}
+
+.switch[data-mode='light'] .knob {
+  transform: translate3d(36px, 0, 0);
+  background: radial-gradient(circle at 32% 26%, #fff1c2 0%, #ff9a3c 55%, #ff6314 100%);
+  box-shadow:
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.85),
+    inset 0 -2px 4px rgba(170, 52, 0, 0.35),
+    0 3px 12px rgba(255, 110, 28, 0.46);
+}
+
+.iconSlot {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transition:
+    opacity 220ms var(--ease-out),
+    transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sunSlot {
+  color: #ffffff;
+  opacity: 0;
+  transform: rotate(-45deg) scale(0.7);
+}
+
+.moonSlot {
+  color: #e6f0ff;
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+.switch[data-mode='light'] .sunSlot {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+.switch[data-mode='light'] .moonSlot {
+  opacity: 0;
+  transform: rotate(45deg) scale(0.7);
 }

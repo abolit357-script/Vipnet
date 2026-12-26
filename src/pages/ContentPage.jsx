@@ -1,12 +1,14 @@
-import { SERVICE_PAGES } from '../data/siteData'
+import { useLanguage } from '../i18n/LanguageContext'
 import { Breadcrumb } from '../components/Breadcrumb'
 import { ActionButton } from '../components/Buttons'
 import { PlaceholderText } from '../components/PlaceholderText'
 import { TechIllustration } from '../components/TechIllustrations'
+import { FoldText } from '../components/reactbits/FoldText'
 import shared from './PageShared.module.css'
 
 export function ContentPage({ path }) {
-  const data = SERVICE_PAGES[path]
+  const { servicePages, ui, lang } = useLanguage()
+  const data = servicePages[path]
   if (!data) return null
 
   return (
@@ -15,7 +17,13 @@ export function ContentPage({ path }) {
         <div className={shared.pageHeroInner}>
           <div>
             <Breadcrumb current={data.breadcrumb} />
-            <h1 className={shared.pageTitle}>{data.title}</h1>
+            <FoldText
+              key={`${lang}-${path}`}
+              text={data.title}
+              as="h1"
+              className={shared.pageTitle}
+              onScroll={false}
+            />
           </div>
           <div className={shared.heroVisual}>
             <TechIllustration type={data.illustration} className={shared.heroSvg} />
@@ -31,9 +39,12 @@ export function ContentPage({ path }) {
             className={`${shared.band} ${isAlt ? shared.bandAlt : ''}`}
           >
             <div className={shared.container}>
-              <h2 className={`${shared.sectionTitle} ${shared.nodeHeading}`}>
-                {section.heading}
-              </h2>
+              <FoldText
+                key={`${lang}-${path}-${idx}`}
+                text={section.heading}
+                as="h2"
+                className={`${shared.sectionTitle} ${shared.nodeHeading}`}
+              />
 
               {section.paragraphs && (
                 <div className={shared.proseStack}>
@@ -131,13 +142,11 @@ export function ContentPage({ path }) {
         <div className={shared.container}>
           <div className={shared.ctaBanner}>
             <div>
-              <h2 className={shared.ctaTitle}>CONTACTEZ-NOUS</h2>
-              <p className={shared.ctaText}>
-                Un besoin ? Une suggestion ? Un devis ? Nous sommes disponibles 7J/7 et 24H/24
-              </p>
+              <h2 className={shared.ctaTitle}>{ui.contactCtaTitle}</h2>
+              <p className={shared.ctaText}>{ui.contactCtaText}</p>
             </div>
             <ActionButton to="/contacts" variant="primary" arrow>
-              Contacts
+              {ui.contactCtaBtn}
             </ActionButton>
           </div>
         </div>

@@ -1,9 +1,11 @@
 import { useState } from 'react'
+import { useLanguage } from '../i18n/LanguageContext'
 import { ActionButton } from './Buttons'
 import { PlaceholderText } from './PlaceholderText'
 import styles from './ContactForm.module.css'
 
-export function ContactForm({ submitLabel = 'Envoyer le message', idPrefix = 'contact' }) {
+export function ContactForm({ submitLabel, idPrefix = 'contact' }) {
+  const { ui } = useLanguage()
   const [form, setForm] = useState({
     nom: '',
     email: '',
@@ -27,7 +29,7 @@ export function ContactForm({ submitLabel = 'Envoyer le message', idPrefix = 'co
       <div className={styles.row}>
         <div className={styles.field}>
           <label className={styles.label} htmlFor={`${idPrefix}-nom`}>
-            Nom
+            {ui.formName}
           </label>
           <input
             id={`${idPrefix}-nom`}
@@ -43,7 +45,7 @@ export function ContactForm({ submitLabel = 'Envoyer le message', idPrefix = 'co
 
         <div className={styles.field}>
           <label className={styles.label} htmlFor={`${idPrefix}-email`}>
-            E-mail
+            {ui.formEmail}
           </label>
           <input
             id={`${idPrefix}-email`}
@@ -60,7 +62,7 @@ export function ContactForm({ submitLabel = 'Envoyer le message', idPrefix = 'co
 
       <div className={styles.field}>
         <label className={styles.label} htmlFor={`${idPrefix}-objet`}>
-          Objet
+          {ui.formSubject}
         </label>
         <input
           id={`${idPrefix}-objet`}
@@ -75,7 +77,7 @@ export function ContactForm({ submitLabel = 'Envoyer le message', idPrefix = 'co
 
       <div className={styles.field}>
         <label className={styles.label} htmlFor={`${idPrefix}-message`}>
-          Message
+          {ui.formMessage}
         </label>
         <textarea
           id={`${idPrefix}-message`}
@@ -89,18 +91,17 @@ export function ContactForm({ submitLabel = 'Envoyer le message', idPrefix = 'co
 
       <div className={styles.footerRow}>
         <ActionButton type="submit" variant="primary" arrow>
-          {submitLabel}
+          {submitLabel || ui.formSubmit}
         </ActionButton>
         <span className={styles.notice}>
-          Service d&apos;envoi : <PlaceholderText text="[À COMPLÉTER]" />
+          {ui.formServiceNote} <PlaceholderText text={ui.formPlaceholder} />
         </span>
       </div>
 
       {submitted && (
         <div className={styles.status} role="status">
-          Votre message a bien été préparé ({form.objet || 'sans objet'}). Le
-          connecteur d&apos;envoi serveur est marqué{' '}
-          <PlaceholderText text="[À COMPLÉTER]" />.
+          {ui.formPrepared(form.objet || ui.noSubject)}{' '}
+          <PlaceholderText text={ui.formPlaceholder} />.
         </div>
       )}
     </form>

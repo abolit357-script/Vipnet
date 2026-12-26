@@ -1,30 +1,31 @@
 import { Link } from 'react-router-dom'
-import { NAV_MENU, SITE } from '../data/siteData'
+import { useLanguage } from '../i18n/LanguageContext'
 import { MailIcon, MapPinIcon, PhoneIcon, SocialIcon } from './Icons'
 import { PlaceholderText } from './PlaceholderText'
 import styles from './Footer.module.css'
 
-const FLAT_LINKS = NAV_MENU.flatMap((item) =>
-  item.children
-    ? item.children.map((c) => ({ label: c.label, to: c.to }))
-    : [{ label: item.label, to: item.to }]
-)
-
 export function Footer() {
+  const { navMenu, site, ui } = useLanguage()
+  const flatLinks = navMenu.flatMap((item) =>
+    item.children
+      ? item.children.map((c) => ({ label: c.label, to: c.to }))
+      : [{ label: item.label, to: item.to }]
+  )
+
   return (
     <footer className={styles.footer} data-dark-surface="true">
       <div className={styles.inner}>
         <div className={styles.grid}>
           <div>
             <img src="/images/logo-white.png" alt="VIPNET" className={styles.logo} />
-            <h3 className={styles.heading}>À Propos</h3>
-            <p className={styles.text}>{SITE.footerAbout}</p>
+            <h3 className={styles.heading}>{ui.footerAbout}</h3>
+            <p className={styles.text}>{site.footerAbout}</p>
           </div>
 
           <div>
-            <h3 className={styles.heading}>Le Site</h3>
+            <h3 className={styles.heading}>{ui.footerSite}</h3>
             <div className={styles.linkColumns}>
-              {FLAT_LINKS.map((link) => (
+              {flatLinks.map((link) => (
                 <Link key={link.to} to={link.to} className={styles.footerLink}>
                   {link.label}
                 </Link>
@@ -33,20 +34,20 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className={styles.heading}>Nos Coordonnées</h3>
+            <h3 className={styles.heading}>{ui.footerContact}</h3>
             <div className={styles.contactList}>
               <div className={styles.contactRow}>
                 <span className={styles.contactIcon}>
                   <MapPinIcon size={15} />
                 </span>
-                <span>{SITE.address}</span>
+                <span>{site.address}</span>
               </div>
               <div className={styles.contactRow}>
                 <span className={styles.contactIcon}>
                   <PhoneIcon size={15} />
                 </span>
                 <a href="tel:+2252722526200" className="tabular-nums">
-                  {SITE.phoneFooter}
+                  {site.phoneFooter}
                 </a>
               </div>
               <div className={styles.contactRow}>
@@ -54,7 +55,7 @@ export function Footer() {
                   <MailIcon size={15} />
                 </span>
                 <span>
-                  <PlaceholderText text={SITE.emailPlaceholder} />
+                  <PlaceholderText text={site.emailPlaceholder} />
                 </span>
               </div>
             </div>
@@ -62,9 +63,9 @@ export function Footer() {
         </div>
 
         <div className={styles.bottom}>
-          <span>{SITE.copyright}</span>
+          <span>{site.copyright}</span>
           <div className={styles.socials}>
-            {SITE.socials.map((s) => (
+            {site.socials.map((s) => (
               <a
                 key={s.name}
                 href={s.url}

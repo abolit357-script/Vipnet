@@ -52,6 +52,7 @@ export const HOME_DATA = {
     {
       id: 'valeurs',
       title: 'PROXIMITÉ, INNOVATION, DYNAMISME ET RÉACTIVITÉ.',
+      lines: ['PROXIMITÉ,', 'INNOVATION,', 'DYNAMISME ET', 'RÉACTIVITÉ.'],
       body: 'Telles sont les valeurs qui caractérisent VIPNET dans la collaboration avec son aimable clientèle depuis bientôt 22 ans.',
       buttons: [
         { label: 'Voir+', to: '/a-propos', variant: 'primary' },
@@ -61,6 +62,7 @@ export const HOME_DATA = {
     {
       id: 'connexion',
       title: 'NOUS VOUS CONNECTONS',
+      lines: ['NOUS VOUS', 'CONNECTONS'],
       body: "Vivez une expérience meilleure et unique de l'internet haut débit, des réseaux privés d'entreprise et des accès internet dédiés.",
       buttons: [
         { label: 'Voir+', to: '/acces-internet', variant: 'primary' },
@@ -70,6 +72,7 @@ export const HOME_DATA = {
     {
       id: 'contact',
       title: 'CONTACTEZ-NOUS',
+      lines: ['CONTACTEZ-', 'NOUS'],
       body: 'Un besoin ? Une suggestion ? Un devis ? Nous sommes disponibles 7J/7 et 24H/24',
       buttons: [{ label: 'Voir+', to: '/contacts', variant: 'primary' }],
     },
