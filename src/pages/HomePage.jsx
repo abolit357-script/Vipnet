@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useLanguage } from '../i18n/LanguageContext'
 import { ActionButton } from '../components/Buttons'
-import { HeroSceneSlot } from '../components/HeroSceneSlot'
 import { TechIllustration } from '../components/TechIllustrations'
 import { ContactForm } from '../components/ContactForm'
 import { ArrowRight } from '../components/Icons'
@@ -76,10 +75,6 @@ export function HomePage() {
                 </button>
               ))}
             </div>
-          </div>
-
-          <div>
-            <HeroSceneSlot activeIndex={msgIndex} />
           </div>
         </div>
       </section>
